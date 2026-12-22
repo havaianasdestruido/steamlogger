@@ -41,7 +41,8 @@ website/
 │   ├── components/        homepage cards, <SourceLink />
 │   ├── css/custom.css     Steam-inspired palette, reference-page styles
 │   ├── pages/index.js     landing page
-│   └── theme/MDXComponents.js   registers <SourceLink /> globally
+│   ├── theme/MDXComponents.js   registers <SourceLink /> globally
+│   └── theme/SearchPage.js      makes /search indexable
 ├── static/img/            logo, favicon, social card
 └── docs/
     ├── intro.mdx
@@ -179,12 +180,27 @@ GIT_USER=<your-github-username> npm run deploy
 The production URL is configured in `docusaurus.config.js`:
 
 ```js
-url: 'https://havaianasdestruido.github.io',
+url: 'https://pato.is-a.dev',
 baseUrl: '/steamlogger/',
 ```
 
-Change both if the site moves to a custom domain, and add a `static/CNAME`
-file.
+Canonical tags, `og:url`, `hreflang` and `sitemap.xml` are all generated from
+these two values, so they must match the address GitHub Pages really serves.
+If they point at a redirecting host, search engines may treat the redirect target
+as a separate URL and fail to associate the right canonical with the page.
+
+`pato.is-a.dev` is the custom domain of the user site
+(`havaianasdestruido.github.io`), and GitHub Pages publishes this project under
+it at `/steamlogger/`.
+
+:::warning Don't set a custom domain on this repository
+Not in Settings → Pages, and not with a `static/CNAME` file. A project site
+with its own custom domain is served from the domain root, without
+`/steamlogger/`.
+:::
+
+The site uses `trailingSlash: false`. GitHub Pages answers `/docs/intro` but
+returns a 404 for `/docs/intro/`, so a custom `slug` must not end in `/`.
 
 ## Search
 
@@ -192,7 +208,12 @@ Search is provided by
 [`@easyops-cn/docusaurus-search-local`](https://github.com/easyops-cn/docusaurus-search-local):
 the index is generated at build time and shipped with the site, so there is no
 Algolia account, no crawler and no runtime dependency. It only appears in
-production builds — `npm start` shows no search box, which is expected.
+production builds — `npm start` shows no search box, which is expected. The
+plugin marks `/search` as `noindex` by default; the local
+`src/theme/SearchPage.js` wrapper replaces that directive so the search page,
+which is listed in the sitemap, can be indexed too. `npm run check:seo` verifies
+that every generated page's canonical, `og:url`, hreflang and sitemap entry
+match the published `https://pato.is-a.dev/steamlogger/` URLs.
 
 ## When code changes, update
 

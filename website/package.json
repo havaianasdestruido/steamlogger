@@ -14,7 +14,8 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "check:api": "node scripts/check-api-coverage.mjs",
-    "check": "npm run check:api && npm run build"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check": "npm run check:api && npm run build && npm run check:seo"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
