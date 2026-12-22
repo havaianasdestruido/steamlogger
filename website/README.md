@@ -3,7 +3,7 @@
 The full documentation for [SteamLogger](../README.md), built with
 [Docusaurus 3](https://docusaurus.io/).
 
-Published at **https://havaianasdestruido.github.io/steamlogger/**
+Published at **https://pato.is-a.dev/steamlogger/**
 
 ## Local development
 
@@ -41,8 +41,10 @@ docs/
 src/
   components/SourceLink/    badge linking a page to the file it documents
   theme/MDXComponents.js    registers <SourceLink /> globally
+  theme/SearchPage.js       makes /search indexable
 scripts/
   check-api-coverage.mjs    docs/code drift guard
+  check-seo.mjs             canonical, sitemap and indexing guard
 ```
 
 Writing conventions, link rules and the deployment setup are documented in

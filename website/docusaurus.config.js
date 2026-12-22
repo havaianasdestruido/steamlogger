@@ -19,8 +19,13 @@ const config = {
     faster: true,
   },
 
-  // Production URL (GitHub Pages for <org>.github.io/<repo>/).
-  url: `https://${organizationName}.github.io`,
+  // Production URL. Canonical tags, og:url, hreflang and sitemap.xml are all
+  // built from url + baseUrl, so they must match the address GitHub Pages
+  // serves. pato.is-a.dev is the custom domain of the user site
+  // (<org>.github.io); project sites are published under it at /<repo>/.
+  // Don't set a custom domain on this repo (Settings > Pages or static/CNAME):
+  // that would serve the site from the domain root, without /<repo>/.
+  url: 'https://pato.is-a.dev',
   baseUrl: `/${projectName}/`,
 
   organizationName,
